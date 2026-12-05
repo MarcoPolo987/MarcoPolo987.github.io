@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rising Star Learning</title>
+    <!-- Google Fonts: Merriweather & Lora for academic serif typography, Montserrat & Fredoka for display accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Lora:ital,wght@0,600;0,700;1,600&family=Merriweather:wght@700;900&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --header-bg: #4a9474;
+            --main-bg: #72cb6f;
+            --star-gold: #ffd426;
+            --logo-ink: #173f47;
+            --nav-active: #8fc28d;
+            --text-olive: #2d2614;
+            --card-sage: #87a37e;
+            --vine-dark: #255a2b;
+            --vine-mid: #3a7d3b;
+            --cream-text: #fdf8e7;
+        }
+
+        html, body {
+            min-height: 100vh;
+            width: 100%;
+            font-family: 'Lora', 'Merriweather', Georgia, serif;
+            color: var(--text-olive);
+            background-color: var(--main-bg);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Header Section (#4a9474) */
+        .site-header {
+            background-color: var(--header-bg);
+            width: 100%;
+            padding: 2.4rem 1.25rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Brand Logo Container */
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            margin-bottom: 2.35rem;
+            user-select: none;
+        }
+
+        .star-emblem {
+            width: 145px;
+            height: 112px;
+            margin-bottom: 0.25rem;
+            overflow: visible;
+        }
+
+        .brand-title {
+            font-family: 'Merriweather', Georgia, serif;
+            font-weight: 900;
+            font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+            color: var(--logo-ink);
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .brand-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.05rem, 2vw, 1.32rem);
+            color: var(--logo-ink);
+            letter-spacing: 0.24em;
+            margin-right: -0.24em; /* Visually centers wide letter-spacing */
+            margin-top: 0.25rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Primary Navigation Bar */
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(1.5rem, 4.5vw, 3.6rem);
+        }
+
+        .nav-link {
+            font-family: 'Lora', 'Merriweather', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1rem, 1.6vw, 1.15rem);
+            text-decoration: none;
+            color: var(--text-olive);
+            padding-bottom: 0.28rem;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            cursor: pointer;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+
+        .nav-link:hover {
+            color: #161209;
+        }
+
+        .nav-link.active {
+            color: var(--nav-active);
+            border-bottom: 2px solid var(--nav-active);
+        }
+
+        /* Main Content Area (#72cb6f) */
+        .main-content {
+            background-color: var(--main-bg);
+            width: 100%;
+            padding: 1.75rem 1.25rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Tab Views */
+        .tab-panel {
+            display: none;
+            width: 100%;
+            max-width: 920px;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Intro Paragraph matching screenshot line breaks and proportions */
+        .hero-intro {
+            font-family: 'Lora', 'Merriweather', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1.12rem, 2.15vw, 1.48rem);
+            line-height: 1.44;
+            color: var(--text-olive);
+            text-align: center;
+            max-width: 760px;
+            margin-bottom: 1.85rem;
+        }
+
+        /* Featured Jungle MATH Card */
+        .math-poster-card {
+            width: 100%;
+            max-width: 475px;
+            background-color: var(--card-sage);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(23, 63, 71, 0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.65rem 1.5rem 2.25rem;
+            text-align: center;
+            border: 1px solid rgba(37, 90, 43, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+
+        .math-poster-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(23, 63, 71, 0.2);
+        }
+
+        /* Subtle Botanical Texture Background inside Card */
+        .math-poster-bg-leaves {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.22;
+        }
+
+        /* Draping Vines SVG along Top Border */
+        .vines-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 135px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .poster-title-stack {
+            position: relative;
+            z-index: 3;
+            margin-top: 0.35rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .poster-math-word {
+            font-family: 'Fredoka', 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(3.3rem, 7.5vw, 4.5rem);
+            color: var(--cream-text);
+            letter-spacing: 0.04em;
+            line-height: 0.95;
+            text-shadow: 0 4px 0 rgba(37, 90, 43, 0.35);
+        }
+
+        .poster-sub-word {
+            font-family: 'Fredoka', 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.35rem, 3vw, 1.75rem);
+            color: var(--star-gold);
+            letter-spacing: 0.08em;
+            margin-top: 0.35rem;
+            text-shadow: 0 2px 0 rgba(37, 90, 43, 0.45);
+        }
+
+        .poster-description {
+            position: relative;
+            z-index: 3;
+            margin-top: 1.15rem;
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 600;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: var(--cream-text);
+            max-width: 340px;
+            text-shadow: 0 1px 2px rgba(23, 63, 71, 0.35);
+        }
+
+        .poster-cta-pill {
+            position: relative;
+            z-index: 3;
+            margin-top: 1.35rem;
+            padding: 0.65rem 1.5rem;
+            background-color: var(--star-gold);
+            color: var(--text-olive);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            box-shadow: 0 3px 0 #c99e0c;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        .math-poster-card:hover .poster-cta-pill {
+            background-color: #ffe054;
+            transform: scale(1.03);
+        }
+
+        /* Secondary Panels (Explorations, FAQ, About) matching the exact aesthetic */
+        .section-heading {
+            font-family: 'Merriweather', Georgia, serif;
+            font-weight: 900;
+            font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+            color: var(--text-olive);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .section-lead {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 600;
+            font-size: 1.08rem;
+            line-height: 1.55;
+            color: var(--text-olive);
+            text-align: center;
+            max-width: 680px;
+            margin-bottom: 2rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .info-card {
+            background-color: rgba(255, 255, 255, 0.28);
+            border: 2px solid rgba(45, 38, 20, 0.15);
+            border-radius: 12px;
+            padding: 1.4rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .info-card h3 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 1.12rem;
+            color: var(--logo-ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: var(--text-olive);
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background-color: var(--header-bg);
+            color: var(--cream-text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.65rem;
+        }
+
+        /* FAQ Accordion Items */
+        .faq-list {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .faq-item {
+            background-color: rgba(255, 255, 255, 0.32);
+            border: 2px solid rgba(45, 38, 20, 0.15);
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+        }
+
+        .faq-item h3 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 1.05rem;
+            color: var(--logo-ink);
+            margin-bottom: 0.45rem;
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: var(--text-olive);
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 1.8rem 1rem 1rem;
+            }
+            .brand-logo {
+                margin-bottom: 1.75rem;
+            }
+            .star-emblem {
+                width: 120px;
+                height: 92px;
+            }
+            .hero-intro br {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header (#4a9474) -->
+    <header class="site-header">
+        <!-- Shooting Star Emblem & Stacked Serif Brand Title -->
+        <a href="#home" class="brand-logo" data-tab-target="home" aria-label="Rising Star Learning Home">
+            <svg class="star-emblem" viewBox="0 0 180 135" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <!-- Two Sweeping Golden Curved Motion Trails -->
+                <path d="M84 62 C55 68, 34 88, 31 118" stroke="#ffd426" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M92 69 C66 77, 49 97, 46 126" stroke="#ffd426" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- 5-Point Golden Star -->
+                <path d="M108 12 L119.5 41.5 L151 43.5 L126.5 63.5 L134.5 94 L108 77 L81.5 94 L89.5 63.5 L65 43.5 L96.5 41.5 Z" fill="#ffd426"/>
+            </svg>
+            <h1 class="brand-title">RISING STAR</h1>
+            <span class="brand-subtitle">LEARNING</span>
+        </a>
+
+        <!-- Centered Navigation Bar -->
+        <nav class="main-nav" aria-label="Primary Navigation">
+            <button type="button" class="nav-link active" data-tab="home">Home</button>
+            <button type="button" class="nav-link" data-tab="explorations">Explorations</button>
+            <button type="button" class="nav-link" data-tab="faq">FAQ</button>
+            <button type="button" class="nav-link" data-tab="about">About</button>
+        </nav>
+    </header>
+
+    <!-- Main Spring-Green Content Area (#72cb6f) -->
+    <main class="main-content">
+
+        <!-- HOME VIEW (Exact Match to Screenshot) -->
+        <section id="panel-home" class="tab-panel active" aria-label="Home">
+            <p class="hero-intro">
+                Step into the world of Mathematics where curiosity is your<br>
+                compass and logic your guide. Each problem you solve<br>
+                opens doors to deeper understanding and new possibilities.
+            </p>
+
+            <!-- Jungle-Themed MATH Exploration Poster Card -->
+            <article class="math-poster-card" data-tab-target="explorations" role="button" tabindex="0" aria-label="Explore Math Adventures">
+                <!-- Subtle Botanical Background Leaf Silhouettes -->
+                <svg class="math-poster-bg-leaves" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M-20 80 C60 60, 120 120, 140 200 C70 190, 10 140, -20 80 Z" fill="#466941"/>
+                    <path d="M500 110 C420 90, 350 150, 330 230 C400 220, 470 170, 500 110 Z" fill="#466941"/>
+                    <path d="M40 340 C90 260, 170 250, 220 310 C160 350, 90 360, 40 340 Z" fill="#466941"/>
+                    <path d="M440 330 C390 250, 310 245, 260 305 C320 345, 390 355, 440 330 Z" fill="#466941"/>
+                </svg>
+
+                <!-- Draping Dark Green Jungle Vines along Top Border -->
+                <svg class="vines-overlay" viewBox="0 0 480 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Left Vine -->
+                    <path d="M95 -4 C105 32, 85 58, 52 72" stroke="#255a2b" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M122 -4 C128 24, 118 45, 98 56" stroke="#3a7d3b" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Left Leaves -->
+                    <path d="M97 22 C82 18, 74 28, 80 36 C89 36, 96 30, 97 22 Z" fill="#255a2b"/>
+                    <path d="M84 48 C96 48, 102 58, 94 65 C86 62, 82 55, 84 48 Z" fill="#3a7d3b"/>
+                    <path d="M62 66 C48 64, 42 74, 49 81 C57 80, 62 73, 62 66 Z" fill="#255a2b"/>
+
+                    <!-- Right Vine -->
+                    <path d="M312 -4 C332 36, 395 66, 482 54" stroke="#255a2b" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M358 -4 C378 30, 428 46, 482 32" stroke="#3a7d3b" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Right Leaves -->
+                    <path d="M332 24 C320 32, 323 44, 333 44 C339 38, 338 30, 332 24 Z" fill="#255a2b"/>
+                    <path d="M376 44 C368 54, 374 65, 384 63 C388 56, 384 48, 376 44 Z" fill="#3a7d3b"/>
+                    <path d="M424 56 C418 67, 425 77, 435 74 C438 66, 432 59, 424 56 Z" fill="#255a2b"/>
+                    <path d="M454 36 C444 26, 434 32, 437 42 C444 45, 451 42, 454 36 Z" fill="#3a7d3b"/>
+                </svg>
+
+                <!-- Bold Cream Block Title -->
+                <div class="poster-title-stack">
+                    <span class="poster-math-word">MATH</span>
+                    <span class="poster-sub-word">EXPLORATIONS</span>
+                </div>
+
+                <p class="poster-description">
+                    Embark on interactive number quests, pattern puzzles, and visual logic challenges crafted to spark mathematical joy.
+                </p>
+
+                <span class="poster-cta-pill">Start Exploring &rarr;</span>
+            </article>
+        </section>
+
+        <!-- EXPLORATIONS VIEW -->
+        <section id="panel-explorations" class="tab-panel" aria-label="Explorations">
+            <h2 class="section-heading">Mathematical Explorations</h2>
+            <p class="section-lead">
+                Choose a guided path to build intuition through visual puzzles, number theory, and logical reasoning.
+            </p>
+            <div class="grid-cards">
+                <div class="info-card">
+                    <span class="badge-tag">Foundations</span>
+                    <h3>Number Sense &amp; Patterns</h3>
+                    <p>Discover hidden sequences, prime structures, and visual symmetry through hands-on interactive challenges.</p>
+                </div>
+                <div class="info-card">
+                    <span class="badge-tag">Reasoning</span>
+                    <h3>Logic &amp; Strategy Puzzles</h3>
+                    <p>Sharpen deductive thinking with classic river-crossing riddles, grid deductions, and step-by-step proofs.</p>
+                </div>
+                <div class="info-card">
+                    <span class="badge-tag">Geometry</span>
+                    <h3>Shapes, Space &amp; Wonder</h3>
+                    <p>Explore tessellations, spatial transformations, and the geometry found throughout nature.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ VIEW -->
+        <section id="panel-faq" class="tab-panel" aria-label="Frequently Asked Questions">
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+            <p class="section-lead">
+                Everything you need to know about learning with Rising Star.
+            </p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Who are the Explorations designed for?</h3>
+                    <p>Our explorations welcome curious learners of all ages—from young students building foundational confidence to lifelong learners who enjoy visual problem-solving.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How is Rising Star Learning different from standard worksheets?</h3>
+                    <p>Rather than rote memorization, every activity emphasizes why mathematical ideas work, encouraging experimentation, pattern recognition, and logical intuition.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do I need any special tools to get started?</h3>
+                    <p>Just curiosity, paper and pencil if you like to sketch ideas, and an open mind ready to explore at your own pace.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT VIEW -->
+        <section id="panel-about" class="tab-panel" aria-label="About Rising Star Learning">
+            <h2 class="section-heading">About Rising Star Learning</h2>
+            <p class="section-lead">
+                Rising Star Learning is dedicated to transforming mathematics from a list of rules into an inspiring landscape of discovery.
+            </p>
+            <div class="grid-cards">
+                <div class="info-card">
+                    <h3>Curiosity First</h3>
+                    <p>Great mathematical thinking begins with asking "What if?" We design open-ended prompts that reward exploration.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Clarity &amp; Logic</h3>
+                    <p>Every concept is broken down into clear, intuitive steps so learners build genuine, lasting understanding.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-link[data-tab]');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            const targetTriggers = document.querySelectorAll('[data-tab-target]');
+
+            function switchTab(tabName) {
+                navButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tabName);
+                });
+
+                tabPanels.forEach(panel => {
+                    panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+                });
+            }
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.dataset.tab);
+                });
+            });
+
+            targetTriggers.forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchTab(el.dataset.tabTarget);
+                });
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        switchTab(el.dataset.tabTarget);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
